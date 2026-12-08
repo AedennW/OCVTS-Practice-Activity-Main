@@ -15,7 +15,7 @@
             }
         </style>
     </head>
-    <body id="top">       <!-- Chapter 20: Scroll Progress Modding Challenge -->       <div id="chapter20Progress" class="chapter20-progress" aria-hidden="true"></div>
+    <body id="top">\n        <!-- Chapter 20: Scroll Progress Modding Challenge -->\n        <div id="chapter20Progress" class="chapter20-progress" aria-hidden="true"></div>
         <!-- Portfolio Website -->
         <h1>Hello World</h1>
         <p lang="es">Hola, mundo.</p>
@@ -124,12 +124,6 @@
         <div class="container">
         <section id="projects">
             <h2>Projects <span class="project-count-badge" aria-label="Project count"><span id="projectBadgeCount">0</span></span></h2>
-            <!-- Chapter 19: Featured Project Banner -->
-            <div id="featuredProject" class="featured-project">
-                <h3>Featured Project of the Day</h3>
-                <p id="featuredProjectName">Picking a project...</p>
-                <p id="featuredProjectDescription"></p>
-            </div>
             <label for="projectFilter">Filter projects:</label>
             <select id="projectFilter" onchange="filterProjects(this.value)">
                 <option value="all">All</option>
@@ -202,13 +196,7 @@
                     <label for="email">Email</label>
                     <input id="email" type="email" name="email" placeholder="Your Email" required>
                     <label for="message">Message</label>
-                    <!-- Chapter 21: Live character counter. -->
                     <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Your Message"></textarea>
-                    <p class="character-counter"><span id="charCount">0</span> / 500 characters</p>
-                    <!-- Chapter 21 Modding Challenge 21.2: Character progress bar. -->
-                    <div class="character-progress" role="progressbar" aria-label="Message character limit" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0">
-                        <div id="characterProgressFill" class="character-progress-fill"></div>
-                    </div>
                     <label for="projectType">Project type</label>
                     <select id="projectType" name="projectType">
                         <option value="website">Website</option>
@@ -242,19 +230,6 @@
             </section>
             </div>
 
-
-        <section id="printSummary" class="print-summary" aria-label="Portfolio print summary">
-            <h1>Aedenn Wheeler - Portfolio Summary</h1>
-            <p>I am a student developer learning computer science and web development.</p>
-            <h2>Skills</h2>
-            <p>HTML, CSS, JavaScript, Lua, Python, and Git.</p>
-            <h2>Career Goal</h2>
-            <p>Continue learning software development and work toward studying Computer Science at NJIT.</p>
-            <h2>Projects</h2>
-            <p>Travel Destination Showcase, Product Landing Page, and Quiz Builder.</p>
-            <h2>Contact</h2>
-            <p>Email: aedennwheeler15@gmail.com</p>
-        </section>
         </main>
         <!-- Footer -->
         <footer>
@@ -263,8 +238,6 @@
             <a href="mailto:aedennwheeler15@gmail.com">Email</a>
             <p>&copy; <span id="year">2023</span> Aedenn Wheeler</p>
             <p>Experience: <span id="expDuration">0 years, 0 months</span></p>
-            <!-- Chapter 19: Display the last updated date -->
-            <p>Last updated: <time id="lastUpdated"></time></p>
             <!-- TODO: Add more portfolio projects in a future chapter. -->
         </footer>
         <button class="backtotop" id="backToTop" type="button" aria-label="Back to top">&#8679;</button>
@@ -363,45 +336,6 @@
             console.log(getCurrentYear());
             var year = document.getElementById('year');
             year.textContent = getCurrentYear();
-            // Chapter 19: Show the date in a readable format
-            const now = new Date();
-            const formattedDate = now.toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-            });
-            document.getElementById('lastUpdated').textContent = formattedDate;
-
-            // Chapter 19 Modding: Show how long ago the page was updated
-            const lastUpdatedTime = new Date();
-
-            function updateRelativeTime() {
-                let secondsAgo = Math.floor((new Date() - lastUpdatedTime) / 1000);
-                let relativeText = 'just now';
-
-                if (secondsAgo >= 60 && secondsAgo < 3600) {
-                    let minutesAgo = Math.floor(secondsAgo / 60);
-                    relativeText = minutesAgo + ' minute(s) ago';
-                } else if (secondsAgo >= 3600 && secondsAgo < 86400) {
-                    let hoursAgo = Math.floor(secondsAgo / 3600);
-                    relativeText = hoursAgo + ' hour(s) ago';
-                } else if (secondsAgo >= 86400) {
-                    let daysAgo = Math.floor(secondsAgo / 86400);
-                    relativeText = daysAgo + ' day(s) ago';
-                }
-
-                document.getElementById('relativeUpdated').textContent = relativeText;
-            }
-
-            updateRelativeTime();
-            setInterval(updateRelativeTime, 60000);
-
-            // Chapter 19 Modding: Count the time spent on the page
-            let secondsOnSite = 0;
-            setInterval(function () {
-                secondsOnSite = secondsOnSite + 1;
-                document.getElementById('timeOnSite').textContent = secondsOnSite;
-            }, 1000);
             document.getElementById('formTimestamp').value = Date.now();
             document.getElementById('helloButton').addEventListener('click', function () {
                 alert('Thanks for visiting!');
@@ -509,26 +443,6 @@
                         }
                     }
                 ];
-
-                // Chapter 19: Pick a random project for the featured banner
-                let lastFeaturedIndex = -1;
-
-                function showRandomProject() {
-                    let randomIndex = Math.floor(Math.random() * projects.length);
-
-                    if (projects.length > 1) {
-                        while (randomIndex === lastFeaturedIndex) {
-                            randomIndex = Math.floor(Math.random() * projects.length);
-                        }
-                    }
-
-                    lastFeaturedIndex = randomIndex;
-                    document.getElementById('featuredProjectName').textContent = projects[randomIndex].title;
-                    document.getElementById('featuredProjectDescription').textContent = projects[randomIndex].description;
-                }
-
-                // Chapter 19: Run the featured project picker when the page loads
-                showRandomProject();
 
                 // Chapter 21: Show projects on the page
                 const projectsContainer = document.getElementById('projectsContainer');
