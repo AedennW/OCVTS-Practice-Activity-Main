@@ -4,6 +4,9 @@
     --primary: #2563eb;
     --dark: #1e293b;
     --accent: #f59e0b;
+    --card-background: #f8fafc;
+    --card-text: #1e293b;
+    --card-border: #bfdbfe;
  }
 
 * {
@@ -403,6 +406,9 @@ footer {
         --primary: #60a5fa;
         --dark: #0f172a;
         --accent: #fbbf24;
+        --card-background: #1e293b;
+        --card-text: #f1f5f9;
+        --card-border: #475569;
     }
 
     body {
@@ -500,8 +506,29 @@ footer {
 
 .projects-grid .project-card {
     grid-area: auto;
-    padding: 14px;
-    background: rgba(255, 255, 255, 0.75);
+    padding: 16px;
+    background: var(--card-background);
+    color: var(--card-text);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 6px 16px rgba(30, 64, 175, 0.12);
+}
+
+.projects-grid .project-card h3 {
+    color: var(--card-text);
+}
+
+.projects-grid .project-card p {
+    color: var(--card-text);
+}
+
+.projects-grid .project-card a {
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.projects-grid .project-card img {
+    margin-bottom: 12px;
+    border-radius: 6px;
 }
 
 #projectLoadStatus {

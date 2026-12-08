@@ -15,7 +15,7 @@
             }
         </style>
     </head>
-    <body id="top">\n        <!-- Chapter 20: Scroll Progress Modding Challenge -->\n        <div id="chapter20Progress" class="chapter20-progress" aria-hidden="true"></div>
+    <body id="top">
         <!-- Portfolio Website -->
         <h1>Hello World</h1>
         <p lang="es">Hola, mundo.</p>
@@ -223,7 +223,6 @@
                 </fieldset>
                     <button type="submit" id="contactSubmitButton">Send Message 🚀</button>
                     <button type="button" id="clearFormButton">Clear Form</button>
-                    <button type="button" id="printButton">Print</button>
                     <output id="formConfirmation" aria-live="polite"></output>
                 </fieldset>
             </form>
@@ -245,20 +244,12 @@
             console.log("Welcome to Aedenn's Portfolio!");
             console.warn('Did you know Wombats are the only known animals on Earth that produce square-shaped poop.');
             console.table(['HTML', 'CSS', 'LUA', 'Python', 'Git', 'Modeling']);
-            const extraSkills = ["JavaScript", "React", "Node.js", "Git"];
+            const extraSkills = ["JavaScript"];
             const skillsList = document.querySelector('#skillsList');
-            const skillCategories = {
-                Frontend: ["JavaScript", "React"],
-                Backend: ["Node.js", "Git"]
-            };
-            const categoryNames = Object.keys(skillCategories);
             for (let i = 0; i < extraSkills.length; i++) {
                 const skill = extraSkills[i];
-                const category = categoryNames.find(function (name) {
-                    return skillCategories[name].includes(skill);
-                });
                 const listItem = document.createElement('li');
-                listItem.textContent = skill + ' (' + category + ')';
+                listItem.textContent = skill + ' (Frontend)';
                 skillsList.appendChild(listItem);
             }
 
@@ -350,8 +341,6 @@
                 document.getElementById('formTimestamp').value = Date.now();
                 document.getElementById('formConfirmation').textContent = '';
             });
-            // Chapter 20: Print Portfolio Button
-            document.getElementById('printButton').addEventListener('click', printPortfolio);
             document.getElementById('newsletterButton').addEventListener('click', function () {
                 alert('Coming soon!');
             });
@@ -537,65 +526,6 @@
                 console.log(skills.listAll());
 
                 
-
-            // Chapter 20: Address the Window Object
-
-            // Show a welcome message after 5 seconds
-            function showWelcomeMessage() {
-                let welcomeMessage = document.getElementById('visitWelcome');
-                welcomeMessage.hidden = false;
-                welcomeMessage.classList.add('welcome-visible');
-
-                setTimeout(function () {
-                    welcomeMessage.hidden = true;
-                    welcomeMessage.classList.remove('welcome-visible');
-                }, 5000);
-            }
-
-            setTimeout(showWelcomeMessage, 5000);
-
-            // Change the visit tip every 10 seconds
-            const visitTips = [
-                'Use the navigation links to explore my projects.',
-                'Check out the skills section to see what I am learning.',
-                'Use the Print button to save this portfolio as a PDF.'
-            ];
-
-            let currentTip = 0;
-
-            setInterval(function () {
-                currentTip = currentTip + 1;
-
-                if (currentTip >= visitTips.length) {
-                    currentTip = 0;
-                }
-
-                document.getElementById('visitTip').textContent = visitTips[currentTip];
-            }, 10000);
-
-            // Simple 24 hour countdown demo
-            let countdownEnd = Date.now() + (24 * 60 * 60 * 1000);
-
-            function updateCountdown() {
-                let timeLeft = countdownEnd - Date.now();
-                let countdown = document.getElementById('availabilityCountdown');
-
-                if (timeLeft <= 0) {
-                    countdown.textContent = 'Demo countdown complete.';
-                    clearInterval(countdownTimer);
-                    return;
-                }
-
-                let hours = Math.floor(timeLeft / (1000 * 60 * 60));
-                let minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-                let seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-
-                countdown.textContent = hours + 'h ' + minutes + 'm ' + seconds + 's remaining';
-            }
-
-            updateCountdown();
-            let countdownTimer = setInterval(updateCountdown, 1000);
-
             // Make the navigation links scroll smoothly
             const anchorLinks = document.querySelectorAll('nav a[href^="#"]');
 
@@ -614,41 +544,6 @@
                         });
                     }
                 });
-            });
-
-            // Show the scroll progress at the top of the page
-            let progressBar = document.getElementById('chapter20Progress');
-
-            function updateProgressBar() {
-                let pageHeight = document.documentElement.scrollHeight - window.innerHeight;
-                let scrolled = window.scrollY;
-                let percent = 0;
-
-                if (pageHeight > 0) {
-                    percent = (scrolled / pageHeight) * 100;
-                }
-
-                progressBar.style.width = percent + '%';
-            }
-
-            window.addEventListener('scroll', updateProgressBar);
-            window.addEventListener('resize', updateProgressBar);
-            updateProgressBar();
-
-            // Print the portfolio
-            function printPortfolio() {
-                document.body.classList.remove('resume-print');
-                window.print();
-            }
-
-            // Print the resume summary
-            function downloadResume() {
-                document.body.classList.add('resume-print');
-                window.print();
-            }
-
-            window.addEventListener('afterprint', function () {
-                document.body.classList.remove('resume-print');
             });
 
             // Chapter 21: Highlight the navigation link for the section on screen
@@ -677,40 +572,6 @@
 
             window.addEventListener('scroll', highlightNavigation);
             highlightNavigation();
-
-            // Chapter 21: Count the characters in the message box
-            const messageInput = document.getElementById('message');
-            const charCount = document.getElementById('charCount');
-            const characterProgress = document.querySelector('.character-progress');
-            const characterProgressFill = document.getElementById('characterProgressFill');
-            const contactSubmitButton = document.getElementById('contactSubmitButton');
-
-            function updateCharacterCounter() {
-                let usedCharacters = messageInput.value.length;
-                let maxCharacters = 500;
-                let percent = (usedCharacters / maxCharacters) * 100;
-
-                charCount.textContent = usedCharacters;
-                characterProgressFill.style.width = percent + '%';
-                characterProgress.setAttribute('aria-valuenow', usedCharacters);
-
-                if (usedCharacters > 450) {
-                    charCount.style.color = 'red';
-                    characterProgressFill.style.background = 'red';
-                } else {
-                    charCount.style.color = '';
-                    characterProgressFill.style.background = '';
-                }
-
-                if (usedCharacters >= maxCharacters) {
-                    contactSubmitButton.disabled = true;
-                } else {
-                    contactSubmitButton.disabled = false;
-                }
-            }
-
-            messageInput.addEventListener('input', updateCharacterCounter);
-            updateCharacterCounter();
         </script>
     </body>
    
